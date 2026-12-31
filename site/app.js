@@ -53,6 +53,11 @@ const inlineStory = matchMedia("(max-width: 720px), (max-height: 500px) and (ori
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const root = document.documentElement;
 const hero = document.querySelector(".hero");
+const siteHeader = document.querySelector("header");
+function updateOpeningHeight(){
+  root.style.setProperty("--header-height", siteHeader.getBoundingClientRect().height + "px");
+  queueScroll();
+}
 const toTop = document.querySelector(".to-top");
 const company = document.querySelector(".company");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
@@ -242,7 +247,8 @@ document.querySelectorAll("[data-reveal]").forEach(el => reveal.observe(el));
 addEventListener("scroll", queueScroll, {passive:true});
 addEventListener("resize", queueScroll);
 motion.addEventListener("change", queueScroll);
-queueScroll();
+new ResizeObserver(updateOpeningHeight).observe(siteHeader);
+updateOpeningHeight();
 
 const teamViewer = document.querySelector(".team-viewer");
 const viewerImage = teamViewer.querySelector("img");

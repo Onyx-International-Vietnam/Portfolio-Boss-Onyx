@@ -1,13 +1,13 @@
 const locales = {
   vi: {
-    teamLabel:"Onyx United Foundation", teamTitle:"Đội ngũ và hoạt động",
+    teamLabel:"Onyx United Foundation", teamTitle:"Đội ngũ và hoạt động", teamNav:"Đội ngũ",
     teamMekong:"Đội ngũ Onyx tại Ngày hội Kết nối việc làm và Diễn đàn Thanh niên Inspire Mekong 2026",
     teamBirthday:"Đội ngũ Onyx mừng sinh nhật Tiến sĩ Nguyễn Trung Trực",
     teamChristmas:"Các thành viên Onyx trong buổi gặp mặt Giáng sinh", closePhoto:"Đóng ảnh",
     nameFirst:"Nguyễn", nameRest:"Trung Trực", journey:"Hành trình", projects:"Dự án", role:"Tiến sĩ · Giám đốc điều hành", intro:"Từ những kết nối công nghệ Việt–Mỹ đầu tiên trong thập niên 1990 đến hệ sinh thái Onyx tại Cần Thơ.", explore:"Khám phá hành trình", jt:"Một đời gắn với công nghệ", ct:"Từ Cần Thơ, vì cộng đồng", company:"Thành lập tháng 11 năm 2025 tại Cần Thơ, Công ty TNHH Onyx United Foundation được Onyx United Foundation Corp. tại Hoa Kỳ hỗ trợ. Đội ngũ phát triển các nền tảng giáo dục, giao tiếp và thương mại, đồng thời nghiên cứu ứng dụng AI vào camera và thiết bị thông minh.", quote:"“Một người được giúp đỡ hôm nay có thể giúp nhiều người khác ngày mai.”", ecosystem:"Hệ sinh thái OV", pt:"Công nghệ đi vào đời sống", gallery:"Khám phá các sản phẩm Onyx đã xây dựng cho giáo dục, cộng đồng, thương mại và nhà thông minh.", contact:"Kết nối với Onyx", back:"Trở về đầu trang ↑", visit:"Xem website", groups:["Tất cả","Cộng đồng","Giáo dục","Giao dịch","Nhà thông minh"], history:[["1962","Nguyễn Trung Trực sinh năm 1962. Là doanh nhân người Mỹ gốc Việt và tiến sĩ ngành Điện tử, ông có hơn 40 năm kinh nghiệm trong khoa học và công nghệ."],["1990–1999","Ông tham gia kết nối chuyển giao công nghệ từ Hoa Kỳ vào Việt Nam. Tại Atlantic Energy International, ông đảm nhiệm vai trò Tổng Giám đốc khu vực Đông Nam Á kiêm Trưởng đại diện."],["2025","Sau nhiều năm lãnh đạo trong lĩnh vực viễn thông không dây, điện tử và hàng không vũ trụ, ông điều hành Onyx United Foundation tại Cần Thơ."]]
   },
   en: {
-    teamLabel:"Onyx United Foundation", teamTitle:"Our people and activities",
+    teamLabel:"Onyx United Foundation", teamTitle:"Our people and activities", teamNav:"Team",
     teamMekong:"The Onyx team at the Inspire Mekong 2026 Job Fair and Youth Forum",
     teamBirthday:"The Onyx team celebrating Dr. Nguyen Trung Truc’s birthday",
     teamChristmas:"Onyx team members at a Christmas gathering", closePhoto:"Close photo",
@@ -38,6 +38,7 @@ const stage = document.querySelector(".story-stage");
 const caption = stage.querySelector(".story-caption");
 const meter = stage.querySelectorAll(".story-meter span");
 const frames = stage.querySelectorAll("img");
+const stackedStory = matchMedia("(max-width: 720px)");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const root = document.documentElement;
 const hero = document.querySelector(".hero");
@@ -56,8 +57,7 @@ function updateScroll(){
   queued = false;
   const viewport = innerHeight;
   const range = root.scrollHeight - viewport;
-  const mobile = innerWidth <= 600;
-  const readingLine = viewport * (mobile ? .63 : .56);
+  const readingLine = viewport * (stackedStory.matches ? .63 : .56);
   const starts = rows.map(row => row.getBoundingClientRect().top);
   const companyTop = company.getBoundingClientRect().top;
 
@@ -159,7 +159,18 @@ function render(){
   hero.querySelector("img.portrait").alt = fullName;
   document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.lang===language));
   document.querySelector("#timeline").replaceChildren(...copy.history.map(([year,text],index)=>{
-    const row=node("article","");row.className="timeline-row";const label=node("span",year);label.className="year";row.append(label,node("h3",(chapterTitles[language]||chapterTitles.vi)[index]),node("p",text));return row;
+    const row = node("article", "");
+    row.className = "timeline-row";
+    const label = node("span", year);
+    label.className = "year";
+    const figure = node("figure", "");
+    figure.className = "timeline-photo";
+    const image = frames[index].cloneNode();
+    image.removeAttribute("class");
+    image.loading = "lazy";
+    figure.append(image, node("figcaption", (photoCaptions[language] || photoCaptions.vi)[index]));
+    row.append(label, node("h3", (chapterTitles[language] || chapterTitles.vi)[index]), figure, node("p", text));
+    return row;
   }));
   rows = [...document.querySelectorAll(".timeline-row")];
   activeChapter = -1;

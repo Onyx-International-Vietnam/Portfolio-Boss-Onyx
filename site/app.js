@@ -120,9 +120,12 @@ function queueScroll(){
   requestAnimationFrame(updateScroll);
 }
 
-let language="vi", category=0;
-try { language=localStorage.getItem("onyx-language")||"vi"; } catch {}
-if(!Object.hasOwn(locales,language)) language="vi";
+const defaultLanguage = "en";
+let language = defaultLanguage, category = 0;
+try {
+  const savedLanguage = localStorage.getItem("onyx-language");
+  if (Object.hasOwn(locales, savedLanguage)) language = savedLanguage;
+} catch {}
 const node=(tag,text)=>{const element=document.createElement(tag);element.textContent=keepPhrasesTogether(text);return element;};
 const grid = document.querySelector("#cards");
 const projectDots = document.querySelector("#project-dots");

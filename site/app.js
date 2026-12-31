@@ -1,5 +1,6 @@
 const locales = {
   vi: {
+    slideControls:"Chọn dự án", showSlide:"Hiện dự án",
     nextOnyx:"Tiếp theo · Onyx tại Cần Thơ", exploreSite:"Khám phá", contactDetails:"Thông tin liên hệ",
     footerIntro:"Từ Cần Thơ, Onyx phát triển công nghệ cho giáo dục, cộng đồng và đời sống.",
     address:"R1–R2, Đường số 9, Khu đô thị mới Hưng Phú, Phường Cái Răng, TP. Cần Thơ",
@@ -10,6 +11,7 @@ const locales = {
     nameFirst:"Nguyễn", nameRest:"Trung Trực", journey:"Hành trình", projects:"Dự án", role:"Tiến sĩ · Giám đốc điều hành", intro:"Từ những kết nối công nghệ Việt–Mỹ đầu tiên trong thập niên 1990 đến hệ sinh thái Onyx tại Cần Thơ.", explore:"Khám phá hành trình", jt:"Một đời gắn với công nghệ", ct:"Từ Cần Thơ, vì cộng đồng", company:"Công ty TNHH Onyx United Foundation thành lập tháng 11 năm 2025 tại Cần Thơ. Tại Hoa Kỳ, Onyx United Foundation Corp. hỗ trợ công ty. Đội ngũ phát triển các nền tảng giáo dục, giao tiếp và thương mại, đồng thời nghiên cứu ứng dụng AI vào camera và thiết bị thông minh.", quote:"“Một người được giúp đỡ hôm nay có thể giúp nhiều người khác ngày mai.”", ecosystem:"Hệ sinh thái OV", pt:"Công nghệ đi vào đời sống", gallery:"Khám phá các sản phẩm Onyx đã xây dựng cho giáo dục, cộng đồng, thương mại và nhà thông minh.", contact:"Kết nối với Onyx", back:"Trở về đầu trang ↑", visit:"Xem website", groups:["Tất cả","Cộng đồng","Giáo dục","Giao dịch","Nhà thông minh"], history:[["1962","Nguyễn Trung Trực sinh năm 1962. Là doanh nhân người Mỹ gốc Việt và tiến sĩ ngành Điện tử, ông có hơn 40 năm kinh nghiệm trong khoa học và công nghệ."],["1990–1999","Ông tham gia kết nối chuyển giao công nghệ từ Hoa Kỳ vào Việt Nam. Tại Atlantic Energy International, ông đảm nhiệm vai trò Tổng Giám đốc khu vực Đông Nam Á kiêm Trưởng đại diện."],["2025","Sau nhiều năm lãnh đạo trong lĩnh vực viễn thông không dây, điện tử và hàng không vũ trụ, ông điều hành Onyx United Foundation tại Cần Thơ."]]
   },
   en: {
+    slideControls:"Choose a project", showSlide:"Show project",
     nextOnyx:"Next · Onyx in Cần Thơ", exploreSite:"Explore", contactDetails:"Contact details",
     footerIntro:"From Cần Thơ, Onyx builds technology for education, community and everyday life.",
     address:"R1–R2, Street 9, Hưng Phú New Urban Area, Cái Răng Ward, Cần Thơ",
@@ -117,9 +119,25 @@ let language="vi", category=0;
 try { language=localStorage.getItem("onyx-language")||"vi"; } catch {}
 if(!Object.hasOwn(locales,language)) language="vi";
 const node=(tag,text)=>{const element=document.createElement(tag);element.textContent=keepPhrasesTogether(text);return element;};
+const grid = document.querySelector("#cards");
+const projectDots = document.querySelector("#project-dots");
+const mobileProjects = matchMedia("(max-width: 720px)");
+
+function syncProjectDots(){
+  if (!mobileProjects.matches || !grid.clientWidth) return;
+  const index = Math.round(grid.scrollLeft / grid.clientWidth);
+  Array.from(projectDots.children).forEach((dot, dotIndex) => {
+    if (index === dotIndex) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+}
+grid.addEventListener("scroll", syncProjectDots, {passive:true});
+addEventListener("resize", syncProjectDots);
+
 function renderCards(){
   const copy=locales[language];
-  const cards=projects.filter(item=>!category||item.group===category).map((item,index)=>{
+  const visibleProjects = projects.filter(item=>!category||item.group===category);
+  const cards=visibleProjects.map((item,index)=>{
     const card=node("article","");card.className="card";card.dataset.reveal="";
     card.style.setProperty("--delay", (index % 3) * 85 + "ms");
     const visual = node("div", "");
@@ -159,9 +177,20 @@ function renderCards(){
     card.append(link);
     return card;
   });
-  const grid = document.querySelector("#cards");
   grid.replaceChildren(...cards);
   grid.scrollLeft = 0;
+  projectDots.setAttribute("aria-label", copy.slideControls);
+  projectDots.replaceChildren(...visibleProjects.map((project, index) => {
+    const dot = node("button", "");
+    dot.type = "button";
+    dot.setAttribute("aria-label", copy.showSlide + " · " + project.name);
+    if (index === 0) dot.setAttribute("aria-current", "true");
+    dot.addEventListener("click", () => {
+      grid.scrollTo({left: index * grid.clientWidth, behavior: motion.matches ? "instant" : "smooth"});
+    });
+    return dot;
+  }));
+  projectDots.hidden = visibleProjects.length < 2;
   cards.forEach(card => reveal.observe(card));
   queueScroll();
 }

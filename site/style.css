@@ -154,6 +154,7 @@ nav a:hover, nav a:focus-visible { color: var(--bronze); text-decoration: underl
 .filters button:hover { background: var(--linen); }
 .filters button[aria-pressed=true] { border-color: var(--forest); background: var(--forest); color: var(--paper); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 58px) clamp(17px, 3vw, 45px); }
+.project-dots { display: none; }
 .card { min-width: 0; border-bottom: 1px solid var(--line); }
 .project-link { display: flex; flex-direction: column; height: 100%; }
 .card-media { display: grid; place-items: center; overflow: hidden; aspect-ratio: 16/10; padding: 7%; perspective: 760px; background: radial-gradient(ellipse at 20% 10%, #ffffff77, transparent 76%), var(--mat, #dce6dd); }
@@ -253,20 +254,41 @@ footer { padding-block: clamp(43px, 7vw, 76px) 26px; }
   .team-gallery { grid-template-columns: 1fr; }
   .team-feature { grid-row: auto; }
   .gallery-head { margin-bottom: 20px; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; padding: 3px 4px 12px; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; padding: 3px 4px 12px; scrollbar-width: none; }
   .filters button { flex: 0 0 auto; white-space: nowrap; }
   .grid {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: min(84%, 420px);
-    gap: 16px;
+    grid-auto-columns: 100%;
+    gap: 0;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 4px;
-    padding: 4px 4px 10px;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-  .grid:has(.card:only-child) { grid-auto-columns: min(100%, 420px); }
   .card { scroll-snap-align: start; }
+  .project-link:focus-visible { outline-offset: -3px; }
+  .enhanced .card[data-reveal] { opacity: 1; transform: none; transition: none; }
+  .project-dots:not([hidden]) { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .project-dots button {
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 30px;
+    background: transparent;
+  }
+  .project-dots button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: 1px solid #69756b;
+    border-radius: 50%;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .project-dots button[aria-current="true"]::before { background: var(--forest); border-color: var(--forest); transform: scale(1.25); }
   .card-art img { max-height: 48vw; }
   .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(95px, .56fr); gap: 25px 16px; }
   .footer-intro { grid-column: 1/-1; }

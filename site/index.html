@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f5ee"><title>Nguyễn Trung Trực · Onyx United Foundation</title><link rel="preload" href="assets/noto-serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><div class="reading-progress" aria-hidden="true"></div><header><a class="brand" href="#top" aria-label="Onyx United Foundation"><img src="assets/logo.webp" alt="Onyx"><span>UNITED<br>FOUNDATION</span></a><nav><a href="#journey" data-i="journey"></a><a href="#onyx">Onyx</a><a href="#team" data-i="teamNav"></a><a href="#projects" data-i="projects"></a></nav><div class="langs"><button lang="vi" data-lang="vi">VI</button><i>/</i><button lang="en" data-lang="en">EN</button></div></header>
-<main id="top">
+<body id="top"><div class="reading-progress" aria-hidden="true"></div><header><a class="brand" href="#top" aria-label="Onyx United Foundation"><img src="assets/logo.webp" alt="Onyx"><span>UNITED FOUNDATION</span></a><nav><a href="#journey" data-i="journey"></a><a href="#onyx">Onyx</a><a href="#team" data-i="teamNav"></a><a href="#projects" data-i="projects"></a></nav><div class="langs"><button lang="vi" data-lang="vi">VI</button><i>/</i><button lang="en" data-lang="en">EN</button></div></header>
+<main>
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-layout">
     <div class="hero-identity">
@@ -15,15 +15,17 @@
     </div>
   </div>
 </section>
-<section id="journey" class="paper chapter">
-  <div class="sectionhead" data-reveal><p class="eyebrow" data-i="journey"></p><h2 data-i="jt"></h2></div>
+<section id="journey" class="paper chapter" aria-labelledby="journey-heading">
   <div class="story">
-    <div class="story-stage" aria-hidden="true">
+    <div class="story-visual">
+      <div class="sectionhead"><p class="eyebrow" data-i="journey"></p><h2 id="journey-heading" data-i="jt"></h2></div>
+      <div class="story-stage" aria-hidden="true">
       <img src="assets/portrait.webp" alt="" width="624" height="611" class="current">
       <img src="assets/archive.webp" alt="" width="679" height="367">
       <img class="story-reception" src="assets/reception.webp" alt="" width="507" height="775">
       <div class="story-caption"></div>
       <div class="story-meter"><span></span><span></span><span></span></div>
+      </div>
     </div>
     <div id="timeline"></div>
   </div>
@@ -68,10 +70,42 @@
 </section>
 <section id="projects" class="paper chapter">
   <div class="gallery-head" data-reveal>
-    <div><p class="eyebrow" data-i="ecosystem"></p><h2 data-i="pt"></h2></div>
+    <h2 id="projects-heading" data-i="ecosystem"></h2>
+    <p class="gallery-tagline" data-i="pt"></p>
     <p class="gallery-copy" data-i="gallery"></p>
   </div>
   <div class="filters" id="filters"></div>
-  <div class="grid" id="cards"></div>
+  <div class="grid" id="cards" aria-labelledby="projects-heading"></div>
 </section></main>
-<footer data-reveal><div class="eyebrow">ONYX UNITED FOUNDATION</div><h2 data-i="contact"></h2><a href="mailto:onyx.nhansu@gmail.com">onyx.nhansu@gmail.com ↗</a><p>R1–R2 · Hưng Phú · Cái Răng · Cần Thơ</p><a href="#top" data-i="back"></a></footer></body></html>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-intro">
+      <p class="eyebrow">Onyx United Foundation</p>
+      <h2 data-i="contact"></h2>
+      <p data-i="footerIntro"></p>
+    </div>
+    <div class="footer-contact">
+      <h3 data-i="contactDetails"></h3>
+      <address>
+        <a href="mailto:onyx.nhansu@gmail.com">onyx.nhansu@gmail.com</a>
+        <a href="tel:+84907555915">+84 90 755 59 15</a>
+        <span data-i="address"></span>
+      </address>
+    </div>
+    <div class="footer-links">
+      <h3 data-i="exploreSite"></h3>
+      <ul>
+        <li><a href="#journey" data-i="journey"></a></li>
+        <li><a href="#onyx">Onyx</a></li>
+        <li><a href="#team" data-i="teamNav"></a></li>
+        <li><a href="#projects" data-i="ecosystem"></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-end">
+    <span>© Onyx United Foundation</span>
+    <a href="#top" data-i="back"></a>
+  </div>
+</footer>
+<a class="to-top" href="#top" hidden><span aria-hidden="true">↑</span><span class="sr-only" data-i="back"></span></a>
+</body></html>

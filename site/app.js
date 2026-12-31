@@ -1,12 +1,18 @@
 const locales = {
   vi: {
+    nextOnyx:"Tiếp theo · Onyx tại Cần Thơ", exploreSite:"Khám phá", contactDetails:"Thông tin liên hệ",
+    footerIntro:"Từ Cần Thơ, Onyx phát triển công nghệ cho giáo dục, cộng đồng và đời sống.",
+    address:"R1–R2, Đường số 9, Khu đô thị mới Hưng Phú, Phường Cái Răng, TP. Cần Thơ",
     teamLabel:"Onyx United Foundation", teamTitle:"Đội ngũ và hoạt động", teamNav:"Đội ngũ",
     teamMekong:"Đội ngũ Onyx tại Ngày hội Kết nối việc làm và Diễn đàn Thanh niên Inspire Mekong 2026",
     teamBirthday:"Đội ngũ Onyx mừng sinh nhật Tiến sĩ Nguyễn Trung Trực",
     teamChristmas:"Các thành viên Onyx trong buổi gặp mặt Giáng sinh", closePhoto:"Đóng ảnh",
-    nameFirst:"Nguyễn", nameRest:"Trung Trực", journey:"Hành trình", projects:"Dự án", role:"Tiến sĩ · Giám đốc điều hành", intro:"Từ những kết nối công nghệ Việt–Mỹ đầu tiên trong thập niên 1990 đến hệ sinh thái Onyx tại Cần Thơ.", explore:"Khám phá hành trình", jt:"Một đời gắn với công nghệ", ct:"Từ Cần Thơ, vì cộng đồng", company:"Thành lập tháng 11 năm 2025 tại Cần Thơ, Công ty TNHH Onyx United Foundation được Onyx United Foundation Corp. tại Hoa Kỳ hỗ trợ. Đội ngũ phát triển các nền tảng giáo dục, giao tiếp và thương mại, đồng thời nghiên cứu ứng dụng AI vào camera và thiết bị thông minh.", quote:"“Một người được giúp đỡ hôm nay có thể giúp nhiều người khác ngày mai.”", ecosystem:"Hệ sinh thái OV", pt:"Công nghệ đi vào đời sống", gallery:"Khám phá các sản phẩm Onyx đã xây dựng cho giáo dục, cộng đồng, thương mại và nhà thông minh.", contact:"Kết nối với Onyx", back:"Trở về đầu trang ↑", visit:"Xem website", groups:["Tất cả","Cộng đồng","Giáo dục","Giao dịch","Nhà thông minh"], history:[["1962","Nguyễn Trung Trực sinh năm 1962. Là doanh nhân người Mỹ gốc Việt và tiến sĩ ngành Điện tử, ông có hơn 40 năm kinh nghiệm trong khoa học và công nghệ."],["1990–1999","Ông tham gia kết nối chuyển giao công nghệ từ Hoa Kỳ vào Việt Nam. Tại Atlantic Energy International, ông đảm nhiệm vai trò Tổng Giám đốc khu vực Đông Nam Á kiêm Trưởng đại diện."],["2025","Sau nhiều năm lãnh đạo trong lĩnh vực viễn thông không dây, điện tử và hàng không vũ trụ, ông điều hành Onyx United Foundation tại Cần Thơ."]]
+    nameFirst:"Nguyễn", nameRest:"Trung Trực", journey:"Hành trình", projects:"Dự án", role:"Tiến sĩ · Giám đốc điều hành", intro:"Từ những kết nối công nghệ Việt–Mỹ đầu tiên trong thập niên 1990 đến hệ sinh thái Onyx tại Cần Thơ.", explore:"Khám phá hành trình", jt:"Một đời gắn với công nghệ", ct:"Từ Cần Thơ, vì cộng đồng", company:"Công ty TNHH Onyx United Foundation thành lập tháng 11 năm 2025 tại Cần Thơ. Tại Hoa Kỳ, Onyx United Foundation Corp. hỗ trợ công ty. Đội ngũ phát triển các nền tảng giáo dục, giao tiếp và thương mại, đồng thời nghiên cứu ứng dụng AI vào camera và thiết bị thông minh.", quote:"“Một người được giúp đỡ hôm nay có thể giúp nhiều người khác ngày mai.”", ecosystem:"Hệ sinh thái OV", pt:"Công nghệ đi vào đời sống", gallery:"Khám phá các sản phẩm Onyx đã xây dựng cho giáo dục, cộng đồng, thương mại và nhà thông minh.", contact:"Kết nối với Onyx", back:"Trở về đầu trang ↑", visit:"Xem website", groups:["Tất cả","Cộng đồng","Giáo dục","Giao dịch","Nhà thông minh"], history:[["1962","Nguyễn Trung Trực sinh năm 1962. Là doanh nhân người Mỹ gốc Việt và tiến sĩ ngành Điện tử, ông có hơn 40 năm kinh nghiệm trong khoa học và công nghệ."],["1990–1999","Ông tham gia kết nối chuyển giao công nghệ từ Hoa Kỳ vào Việt Nam. Tại Atlantic Energy International, ông đảm nhiệm vai trò Tổng Giám đốc khu vực Đông Nam Á kiêm Trưởng đại diện."],["2025","Sau nhiều năm lãnh đạo trong lĩnh vực viễn thông không dây, điện tử và hàng không vũ trụ, ông điều hành Onyx United Foundation tại Cần Thơ."]]
   },
   en: {
+    nextOnyx:"Next · Onyx in Cần Thơ", exploreSite:"Explore", contactDetails:"Contact details",
+    footerIntro:"From Cần Thơ, Onyx builds technology for education, community and everyday life.",
+    address:"R1–R2, Street 9, Hưng Phú New Urban Area, Cái Răng Ward, Cần Thơ",
     teamLabel:"Onyx United Foundation", teamTitle:"Our people and activities", teamNav:"Team",
     teamMekong:"The Onyx team at the Inspire Mekong 2026 Job Fair and Youth Forum",
     teamBirthday:"The Onyx team celebrating Dr. Nguyen Trung Truc’s birthday",
@@ -33,6 +39,9 @@ const photoCaptions = {
   vi: ["Tiến sĩ Nguyễn Trung Trực", "Tư liệu báo chí và vinh danh", "Văn phòng Onyx tại Cần Thơ"],
   en: ["Dr. Nguyen Trung Truc", "Press clippings and honors", "The Onyx office in Cần Thơ"]
 };
+const keepPhrasesTogether = text => text
+  .replaceAll("Cần Thơ", "Cần\u00a0Thơ")
+  .replaceAll("Việt–Mỹ", "Việt\u2060–\u2060Mỹ");
 const clamp = value => Math.max(0, Math.min(1, value));
 const stage = document.querySelector(".story-stage");
 const caption = stage.querySelector(".story-caption");
@@ -42,6 +51,7 @@ const stackedStory = matchMedia("(max-width: 720px)");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const root = document.documentElement;
 const hero = document.querySelector(".hero");
+const toTop = document.querySelector(".to-top");
 const company = document.querySelector(".company");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const reveal = new IntersectionObserver(entries => {
@@ -61,6 +71,7 @@ function updateScroll(){
   const starts = rows.map(row => row.getBoundingClientRect().top);
   const companyTop = company.getBoundingClientRect().top;
 
+  toTop.hidden = scrollY < viewport * .75;
   root.style.setProperty("--reading", range > 0 ? clamp(scrollY / range) : 0);
   hero.style.setProperty("--exit", clamp(scrollY / (hero.offsetHeight * .9)));
   company.style.setProperty("--photo-travel", clamp((viewport - companyTop) / (viewport + company.offsetHeight)));
@@ -79,7 +90,7 @@ function updateScroll(){
   if (chapter === activeChapter) return;
   activeChapter = chapter;
   rows.forEach((row, index) => row.classList.toggle("current", index === chapter));
-  caption.textContent = (photoCaptions[language] || photoCaptions.vi)[chapter];
+  caption.textContent = keepPhrasesTogether((photoCaptions[language] || photoCaptions.vi)[chapter]);
 }
 
 function bindDepth(surface){
@@ -104,7 +115,7 @@ function queueScroll(){
 let language="vi", category=0;
 try { language=localStorage.getItem("onyx-language")||"vi"; } catch {}
 if(!Object.hasOwn(locales,language)) language="vi";
-const node=(tag,text)=>{const element=document.createElement(tag);element.textContent=text;return element;};
+const node=(tag,text)=>{const element=document.createElement(tag);element.textContent=keepPhrasesTogether(text);return element;};
 function renderCards(){
   const copy=locales[language];
   const cards=projects.filter(item=>!category||item.group===category).map((item,index)=>{
@@ -147,13 +158,15 @@ function renderCards(){
     card.append(link);
     return card;
   });
-  document.querySelector("#cards").replaceChildren(...cards);
+  const grid = document.querySelector("#cards");
+  grid.replaceChildren(...cards);
+  grid.scrollLeft = 0;
   cards.forEach(card => reveal.observe(card));
   queueScroll();
 }
 function render(){
   const copy=locales[language];document.documentElement.lang=language;
-  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=copy[el.dataset.i]);
+  document.querySelectorAll("[data-i]").forEach(el=>el.textContent=keepPhrasesTogether(copy[el.dataset.i]));
   const fullName = copy.nameFirst + " " + copy.nameRest;
   document.title = fullName + " · Onyx United Foundation";
   hero.querySelector("img.portrait").alt = fullName;
@@ -170,6 +183,12 @@ function render(){
     image.loading = "lazy";
     figure.append(image, node("figcaption", (photoCaptions[language] || photoCaptions.vi)[index]));
     row.append(label, node("h3", (chapterTitles[language] || chapterTitles.vi)[index]), figure, node("p", text));
+    if (index === copy.history.length - 1) {
+      const next = node("a", copy.nextOnyx + " ↓");
+      next.className = "story-next";
+      next.href = "#onyx";
+      row.append(next);
+    }
     return row;
   }));
   rows = [...document.querySelectorAll(".timeline-row")];

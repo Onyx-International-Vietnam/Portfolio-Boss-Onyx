@@ -47,7 +47,7 @@ const stage = document.querySelector(".story-stage");
 const caption = stage.querySelector(".story-caption");
 const meter = stage.querySelectorAll(".story-meter span");
 const frames = stage.querySelectorAll("img");
-const stackedStory = matchMedia("(max-width: 720px)");
+const inlineStory = matchMedia("(max-width: 720px), (max-height: 500px) and (orientation: landscape), (prefers-reduced-motion: reduce)");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const root = document.documentElement;
 const hero = document.querySelector(".hero");
@@ -67,16 +67,17 @@ function updateScroll(){
   queued = false;
   const viewport = innerHeight;
   const range = root.scrollHeight - viewport;
-  const readingLine = viewport * (stackedStory.matches ? .63 : .56);
-  const starts = rows.map(row => row.getBoundingClientRect().top);
   const companyTop = company.getBoundingClientRect().top;
 
   toTop.hidden = scrollY < viewport * .75;
   root.style.setProperty("--reading", range > 0 ? clamp(scrollY / range) : 0);
   hero.style.setProperty("--exit", clamp(scrollY / (hero.offsetHeight * .9)));
   company.style.setProperty("--photo-travel", clamp((viewport - companyTop) / (viewport + company.offsetHeight)));
+  if (inlineStory.matches) return;
 
   // Each incoming shot opens over the previous one as its chapter crosses the reading line.
+  const readingLine = viewport * .56;
+  const starts = rows.map(row => row.getBoundingClientRect().top);
   const transitions = starts.map((top, index) => index === 0 ? 1 :
     clamp((readingLine + viewport * .15 - top) / (viewport * .30)));
   let chapter = 0;
@@ -178,11 +179,12 @@ function render(){
     label.className = "year";
     const figure = node("figure", "");
     figure.className = "timeline-photo";
+    figure.dataset.reveal = "";
     const image = frames[index].cloneNode();
     image.removeAttribute("class");
     image.loading = "lazy";
     figure.append(image, node("figcaption", (photoCaptions[language] || photoCaptions.vi)[index]));
-    row.append(label, node("h3", (chapterTitles[language] || chapterTitles.vi)[index]), figure, node("p", text));
+    row.append(label, node("h3", (chapterTitles[language] || chapterTitles.vi)[index]), node("p", text), figure);
     if (index === copy.history.length - 1) {
       const next = node("a", copy.nextOnyx + " ↓");
       next.className = "story-next";
@@ -192,6 +194,7 @@ function render(){
     return row;
   }));
   rows = [...document.querySelectorAll(".timeline-row")];
+  rows.forEach(row => reveal.observe(row.querySelector(".timeline-photo")));
   activeChapter = -1;
   const filters=document.querySelector("#filters");
   filters.replaceChildren(...copy.groups.map((label,i)=>{

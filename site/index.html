@@ -1,14 +1,74 @@
 <!doctype html>
-<html lang="vi">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio Boss Onyx</title>
-  </head>
-  <body>
-    <main>
-      <h1>Portfolio Boss Onyx</h1>
-      <p>Website đang được xây dựng.</p>
-    </main>
-  </body>
-</html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171918"><title>Nguyễn Trung Trực · Onyx United Foundation</title><link rel="preload" href="assets/noto-serif.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><div class="reading-progress" aria-hidden="true"></div><header><a class="brand" href="#top" aria-label="Onyx United Foundation"><img src="assets/logo.webp" alt="Onyx"><span>UNITED<br>FOUNDATION</span></a><nav><a href="#journey" data-i="journey"></a><a href="#onyx">Onyx</a><a href="#projects" data-i="projects"></a></nav><div class="langs"><button lang="vi" data-lang="vi">VI</button><i>/</i><button lang="en" data-lang="en">EN</button></div></header>
+<main id="top">
+<section class="hero">
+  <div class="hero-scene"><img class="portrait" src="assets/portrait.webp" width="624" height="611" alt="Nguyễn Trung Trực" fetchpriority="high"></div>
+  <div class="intro">
+    <p class="kicker"><span></span><span data-i="role"></span></p>
+    <h1><span class="name-line"><span data-i="nameFirst">Nguyễn</span></span><span class="name-line"><em data-i="nameRest">Trung Trực</em></span></h1>
+    <p class="lead" data-i="intro"></p>
+    <a class="cta" href="#journey"><span data-i="explore"></span><span class="cta-arrow" aria-hidden="true">↓</span></a>
+  </div>
+
+</section>
+<section id="journey" class="paper chapter">
+  <div class="sectionhead" data-reveal><p class="eyebrow" data-i="journey"></p><h2 data-i="jt"></h2></div>
+  <div class="story">
+    <div class="story-stage" aria-hidden="true">
+      <img src="assets/portrait.webp" alt="" width="624" height="611" class="current">
+      <img src="assets/archive.webp" alt="" width="679" height="367">
+      <img class="story-reception" src="assets/reception.webp" alt="" width="507" height="775">
+      <div class="story-caption"></div>
+      <div class="story-meter"><span></span><span></span><span></span></div>
+    </div>
+    <div id="timeline"></div>
+  </div>
+</section>
+<section id="onyx" class="company chapter">
+  <div class="company-media" data-reveal><img src="assets/office.webp" alt="" loading="lazy"></div>
+  <div class="company-copy" data-reveal><p class="eyebrow">Onyx United Foundation</p><h2 data-i="ct"></h2><p data-i="company"></p><blockquote data-i="quote"></blockquote></div>
+</section>
+<section id="team" class="chapter team" aria-labelledby="team-heading">
+  <div class="team-head" data-reveal>
+    <p class="eyebrow" data-i="teamLabel"></p>
+    <h2 id="team-heading" data-i="teamTitle"></h2>
+  </div>
+  <div class="team-gallery">
+    <figure class="team-photo team-feature" data-reveal>
+      <a class="team-photo-link" href="assets/team-mekong.webp" aria-labelledby="team-mekong-caption">
+        <img src="assets/team-mekong.webp" width="1920" height="1440" loading="lazy" alt="">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <figcaption id="team-mekong-caption" data-i="teamMekong"></figcaption>
+    </figure>
+    <figure class="team-photo" data-reveal>
+      <a class="team-photo-link" href="assets/team-birthday.webp" aria-labelledby="team-birthday-caption">
+        <img src="assets/team-birthday.webp" width="1920" height="1440" loading="lazy" alt="">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <figcaption id="team-birthday-caption" data-i="teamBirthday"></figcaption>
+    </figure>
+    <figure class="team-photo" data-reveal>
+      <a class="team-photo-link" href="assets/team-christmas.webp" aria-labelledby="team-christmas-caption">
+        <img src="assets/team-christmas.webp" width="1280" height="960" loading="lazy" alt="">
+        <span aria-hidden="true">↗</span>
+      </a>
+      <figcaption id="team-christmas-caption" data-i="teamChristmas"></figcaption>
+    </figure>
+  </div>
+  <dialog class="team-viewer" aria-labelledby="team-viewer-caption">
+    <form method="dialog"><button type="submit" data-i="closePhoto"></button></form>
+    <img alt="">
+    <p id="team-viewer-caption"></p>
+  </dialog>
+</section>
+<section id="projects" class="paper chapter">
+  <div class="gallery-head" data-reveal>
+    <div><p class="eyebrow" data-i="ecosystem"></p><h2 data-i="pt"></h2></div>
+    <p class="gallery-copy" data-i="gallery"></p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="cards"></div>
+</section></main>
+<footer data-reveal><div class="eyebrow">ONYX UNITED FOUNDATION</div><h2 data-i="contact"></h2><a href="mailto:onyx.nhansu@gmail.com">onyx.nhansu@gmail.com ↗</a><p>R1–R2 · Hưng Phú · Cái Răng · Cần Thơ</p><a href="#top" data-i="back"></a></footer></body></html>
